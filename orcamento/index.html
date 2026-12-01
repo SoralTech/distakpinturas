@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Novo orçamento — Distak Pinturas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap"><a class="brand" href="#topo" aria-label="Distak Pinturas"><span
+                    class="brand-name">Distak Pinturas</span><span class="brand-tagline">Pintura de alto
+                    padrão</span></a>
+            <div class="header-context"><span class="context-text">Área interna / <strong>Novo
+                        orçamento</strong></span><span class="operator-chip"><span
+                        class="operator-dot">P</span><span>Pintor</span></span></div>
+        </div>
+    </header>
+    <section class="workspace-head" id="topo">
+        <div class="container">
+            <div class="crumb"><b>Distak
+                    Pinturas</b><span>/</span><span>Orçamentos</span></div>
+            <div class="head-grid">
+                <div>
+                    <p class="eyebrow gold">Área operacional</p>
+                    <h1>Novo <em>orçamento.</em></h1>
+                </div>
+                <p class="head-description"><strong>Monte uma proposta completa.</strong>Registre cliente, materiais e
+                    mão de obra. Ao finalizar, salve na planilha e gere o PDF para enviar.</p>
+            </div>
+        </div>
+    </section>
+    <main class="workspace">
+        <div class="container workspace-grid">
+            <section class="panel" aria-labelledby="form-title">
+                <div class="panel-top">
+                    <div class="panel-title"><span class="panel-index">01</span>
+                        <div>
+                            <h2 id="form-title">Dados do orçamento</h2><span class="panel-subtitle">Preencha as
+                                informações da visita</span>
+                        </div>
+                    </div><span class="save-status" id="status" role="status" aria-live="polite">Rascunho local</span>
+                </div>
+                <div class="panel-body">
+                    <form id="quoteForm">
+                        <div class="section-kicker">Cliente e obra</div>
+                        <div class="form-grid">
+                            <div class="field"><label for="clientName">Nome do cliente <span
+                                        class="required">*</span></label><input id="clientName" name="clientName"
+                                    required placeholder="Nome completo"></div>
+                            <div class="field"><label for="phone">Telefone / WhatsApp <span
+                                        class="required">*</span></label><input id="phone" name="phone" required
+                                    placeholder="(16) 99999-9999"></div>
+                            <div class="field full"><label for="address">Endereço da obra <span
+                                        class="required">*</span></label><input id="address" name="address" required
+                                    placeholder="Rua, número, bairro e cidade"></div>
+                            <div class="field"><label for="email">E-mail</label><input id="email" name="email"
+                                    type="email" placeholder="cliente@email.com"></div>
+                            <div class="field"><label for="serviceType">Tipo de serviço</label><select id="serviceType"
+                                    name="serviceType">
+                                    <option>Pintura mecanizada</option>
+                                    <option>Pintura de portão</option>
+                                    <option>Pintura de fachada</option>
+                                    <option>Serviço completo</option>
+                                    <option>Outro</option>
+                                </select></div>
+                        </div>
+                        <div class="section-kicker">Serviços e materiais</div>
+                        <div class="items-toolbar"><span>Inclua mão de obra, materiais e demais custos da
+                                proposta.</span><button class="btn-add" type="button" id="addItem">+ Adicionar
+                                item</button></div>
+                        <div class="items-head"><span>Descrição</span><span>Qtd.</span><span>Valor
+                                unit.</span><span>Total</span><span></span></div>
+                        <div id="items"></div>
+                        <div class="section-kicker">Condições comerciais</div>
+                        <div class="form-grid">
+                            <div class="field"><label for="payment">Forma de pagamento</label><select id="payment"
+                                    name="payment">
+                                    <option>À vista</option>
+                                    <option>Pix</option>
+                                    <option>Cartão</option>
+                                    <option>Parcelado a combinar</option>
+                                </select></div>
+                            <div class="field"><label for="validity">Validade do orçamento</label><select id="validity"
+                                    name="validity">
+                                    <option>7 dias</option>
+                                    <option selected>15 dias</option>
+                                    <option>30 dias</option>
+                                </select></div>
+                            <div class="field full"><label for="notes">Observações para a proposta</label><textarea
+                                    id="notes" name="notes"
+                                    placeholder="Prazo previsto, cor, preparação da superfície, condições combinadas..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions"><span class="helper"></span>
+                            <div class="action-group"><button type="button" class="btn btn-quiet" id="clearBtn">Limpar
+                                    rascunho</button><button type="submit" class="btn btn-primary" id="saveBtn">Salvar ↗</button></div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <aside class="summary">
+                <div class="summary-card">
+                    <div class="summary-top">
+                        <div>
+                            <p class="eyebrow">Pré-visualização</p>
+                            <h2>Resumo da<br>proposta.</h2>
+                        </div><span class="summary-code" id="quoteCode"></span>
+                    </div>
+                    <div class="summary-client"><span class="summary-client-label">Cliente</span><strong
+                            id="summaryClient">Aguardando preenchimento</strong><span id="summaryAddress">O endereço da
+                            obra aparecerá aqui</span></div>
+                    <div class="summary-items">
+                        <div class="summary-items-title"><span>Itens incluídos</span><span id="summaryCount">0
+                                itens</span></div>
+                        <div id="summaryItems">
+                            <div class="summary-empty">Adicione serviços ou materiais ao orçamento.</div>
+                        </div>
+                    </div>
+                    <div class="summary-total"><span>Valor total</span><strong id="grandTotal">R$ 0,00</strong></div>
+                    <div class="summary-meta">
+                        <div><small>Pagamento</small><b id="summaryPayment">À vista</b></div>
+                        <div><small>Validade</small><b id="summaryValidity">15 dias</b></div>
+                    </div>
+                    
+                    <div class="summary-actions">
+                        <button class="btn btn-quiet" type="button" id="pdfBtn" style="color:#fff;border-color:rgba(255,255,255,.3)">Gerar PDF ↗</button>
+                        <button class="btn btn-secondary" type="button" id="previewBtn">Atualizar prévia</button>
+                    </div>
+                    
+                    <!-- <div class="config-box">Integração: altere <strong>APPS_SCRIPT_URL</strong> no final deste arquivo para ativar o envio ao Google Sheets.</div> -->
+                </div>
+                <div class="workflow-note"><b>Fluxo do pintor</b>Preencha durante ou logo após a visita. Salve as informações para manter o histórico e gere o PDF para compartilhar com o cliente.</div>
+            </aside>
+        </div>
+    </main>
+    <section class="print-area" aria-hidden="true">
+        <div class="quote-paper" id="quotePaper"></div>
+    </section>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
